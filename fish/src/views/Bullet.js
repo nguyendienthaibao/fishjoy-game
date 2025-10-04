@@ -1,4 +1,3 @@
-
 (function(){
 
 var ns = Q.use("fish"), game = ns.game;
@@ -30,12 +29,8 @@ Bullet.prototype.update = function(timeInfo)
 Bullet.prototype.checkCollision = function()
 {	
 	var fishes = game.fishManager.fishes, len = fishes.length;
-	
-	//resort all fishes by y axis	
-	//fishes.sort(function(a, b){return b.y - a.y;});
-	
-	//check if any fish be hitted
 	var hitted = false;
+
 	for(var i = 0; i < len; i++)
 	{
 		var fish = fishes[i];
@@ -53,24 +48,21 @@ Bullet.prototype.checkCollision = function()
 		}
 	}
 	if(hitted === false) return false;
-	
-	//release a web
+
 	var web = new Q.Bitmap(ns.R.webs[this.power - 1]);
 	web.x = this.x;
 	web.y = this.y;
 	web.scaleX = web.scaleY = 0.8;
 	web.eventEnabled = false;
 	this.parent.addChild(web);
-	
-	//make the web animate
+
 	Q.Tween.to(web, {scaleX:1.0, scaleY:1.0}, {time:100, reverse:true, 
 	onComplete:function(tween)
 	{			
 		if(tween.reversing&& web.parent) web.parent.removeChild(web);
 		tween.reversing = true;
 	}});
-	
-	//check if any fish be captured
+
 	for(var i = 0; i < len; i++)
 	{
 		var fish = fishes[i];
@@ -87,6 +79,11 @@ Bullet.prototype.checkCollision = function()
 			fish.captured = true;
 			fish.capturingCounter = game.fps >> 1;
 			fish.gotoAndPlay("capture");
+
+			// Cộng điểm cho level hiện tại
+			if (game.levelManager) {
+				game.levelManager.addScore(fish.score || 1);
+			}
 		}
 	}
 	return true;

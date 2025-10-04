@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Fish Game - Level</title>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script type="module" src="./src/views/firebaseConfig.js"></script>
+
+  <!-- Game base -->
+  <script src="./fish/js/quark.base-1.0.0.alpha.js"></script>
+
+  <!-- Game logic -->
+  <script src="./src/views/FishManager.js"></script>
+
+  <style>
+    body { margin: 0; background: black; color: white; text-align: center; }
+    #container { margin: auto; }
+  </style>
+</head>
+<body>
+  <h2 id="info">Đang tải...</h2>
+  <div id="container"></div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const level = parseInt(urlParams.get("level")) || 1;
+    const nickname = sessionStorage.getItem("nickname");
+
+    if (!nickname) {
+      alert("Bạn chưa đăng nhập! Quay lại menu.");
+      location.href = "index.html";
+    } else {
+      document.getElementById("info").innerText = `🎮 Chào ${nickname} - Level ${level}`;
+
+      window.nickname = nickname;
+      window.currentLevel = level;
+
+      // 👉 Load fishjoy.js rồi gọi init
+      const script = document.createElement("script");
+      script.src = "./src/views/fishjoy.js";
+      script.onload = () => {
+        if (window.fishjoy && typeof window.fishjoy.init === 'function') {
+          fishjoy.init(level);
+        } else {
+          console.error("Không tìm thấy fishjoy.init");
+        }
+      };
+      document.body.appendChild(script);
+    }
+  </script>
+</body>
+</html>

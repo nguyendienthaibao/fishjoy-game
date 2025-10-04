@@ -1,4 +1,3 @@
-
 (function(){
 
 var ns = Q.use("fish"), game = ns.game;
@@ -6,7 +5,7 @@ var ns = Q.use("fish"), game = ns.game;
 var Fish = ns.Fish = function(type)
 {
 	this.type = type;
-	this.speed = 0.5;
+	this.speed = 0.5; // sẽ bị ghi đè trong init()
 	this.moving = true;
 	this.canTurning = false;
 	this.hasShown = false;
@@ -17,8 +16,14 @@ var Fish = ns.Fish = function(type)
 };
 Q.inherit(Fish, Q.MovieClip);
 
+// ✅ Sửa hàm init để set tốc độ theo level
 Fish.prototype.init = function(props)
 {
+	let level = props?.level || 1;
+
+	// ✅ Điều chỉnh tốc độ theo level (tăng dần)
+	this.speed = 0.5 + level * 0.1;
+
 	this.changeDirection(this.rotation);
 };
 

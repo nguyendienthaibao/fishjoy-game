@@ -1,25 +1,23 @@
-﻿window.sounds = {
+﻿// Sửa để thêm LevelManager hoạt động và qua màn đầy đủ
+
+window.sounds = {
   shoot: new Howl({ src: ['assets/sounds/shoot.mp3'] }),
   hit: new Howl({ src: ['assets/sounds/hit.mp3'] }),
   bubble: new Howl({ src: ['assets/sounds/bubble.mp3'] }),
   click: new Howl({ src: ['assets/sounds/click.mp3'] })
 };
 
-
 (function(){
 
-window.onload = function()
-{
-    setTimeout(function()
-    {
+window.onload = function() {
+    setTimeout(function() {
         game.load();
     }, 10);
 };
 
 var ns = Q.use("fish");
 
-var game = ns.game = 
-{   
+var game = ns.game = {
     container: null,
     width: 480,
     height: 320,
@@ -39,12 +37,11 @@ var sounds = {
     bubble: new Howl({ src: ['assets/sounds/bubble.mp3'] })
 };
 
-game.load = function(container)
-{   
+game.load = function(container) {
     var params = this.params = Q.getUrlParams();
     if(params.mode == undefined) params.mode = 2;
     if(params.fps) this.fps = params.fps;
-    this.fireInterval = this.fps*0.5;
+    this.fireInterval = this.fps * 0.5;
 
     Q.addMeta({name:"viewport", content:"user-scalable=no, initial-scale=1.0, minimum-scale=1, maximum-scale=1"});
     this.width = window.innerWidth;
@@ -60,28 +57,26 @@ game.load = function(container)
     this.screenWidth = window.innerWidth;
     this.screenHeight = window.innerHeight;
 
-    //load info
-    var div = Q.createDOM("div", {innerHTML: "Đang tải game, vui lòng chờ...<br>", style:
-    {
-        id: "loader",
-        position: "absolute",
-        width: this.width + "px",
-        left: "0px",
-        top: (this.height >> 1) + "px",
-        textAlign: "center",
-        color: "#fff",
-        font: Q.isMobile ?  'bold 16px Đen' : 'bold 16px Times New Roman',
-        textShadow: "0 2px 2px #111"
-    }});
+    var div = Q.createDOM("div", {
+        innerHTML: "\u0110ang tải game, vui lòng chờ...<br>",
+        style: {
+            id: "loader",
+            position: "absolute",
+            width: this.width + "px",
+            left: "0px",
+            top: (this.height >> 1) + "px",
+            textAlign: "center",
+            color: "#fff",
+            font: Q.isMobile ?  'bold 16px \u0110en' : 'bold 16px Times New Roman',
+            textShadow: "0 2px 2px #111"
+        }
+    });
     this.container.appendChild(div);
     this.loader = div;
 
-    //hide nav bar
     this.hideNavBar();
-    if(Q.supportOrientation)
-    {
-        window.onorientationchange = function(e)
-        {
+    if(Q.supportOrientation) {
+        window.onorientationchange = function(e) {
             game.hideNavBar();
             if(game.stage) game.stage.updatePosition();
         };
@@ -104,91 +99,82 @@ game.load = function(container)
 
             game.fishContainer.width = game.width;
             game.fishContainer.height = game.height;
-        game.bg.width = game.width;
-        game.bg.height = game.height;
+            game.bg.width = game.width;
+            game.bg.height = game.height;
         }
     });
 
-    //start load image
     var imgLoader = new Q.ImageLoader();
     imgLoader.addEventListener("loaded", Q.delegate(this.onLoadLoaded, this));
     imgLoader.addEventListener("complete", Q.delegate(this.onLoadComplete, this));
     imgLoader.load(ns.R.sources);
 };
 
-game.onLoadLoaded = function(e)
-{
-    var content = "Đang tải game, vui lòng chờ...<br>(" + Math.round(e.target.getLoadedSize()/e.target.getTotalSize()*100) + "%)";
+game.onLoadLoaded = function(e) {
+    var content = "\u0110ang tải game, vui lòng chờ...<br>(" + Math.round(e.target.getLoadedSize()/e.target.getTotalSize()*100) + "%)";
     this.loader.innerHTML = content;
 };
 
-game.onLoadComplete = function(e)
-{
+game.onLoadComplete = function(e) {
     e.target.removeAllEventListeners();
     this.init(e.images);
 };
 
-game.init = function(images)
-{
+game.init = function(images) {
     ns.R.init(images);
     this.startup();
 };
 
-game.startup = function()
-{
-    var me = this;
-    this.container.removeChild(this.loader);
-    this.loader = null;
+game.startup = function() {
+     this.container.removeChild(this.loader);
+  this.loader = null;
 
-    if(Q.isWebKit && !Q.supportTouch)
-    {
-        document.body.style.webkitTouchCallout = "none";
-        document.body.style.webkitUserSelect = "none";
-        document.body.style.webkitTextSizeAdjust = "none";
-        document.body.style.webkitTapHighlightColor = "rgba(0,0,0,0)";
-    }   
+  if(Q.isWebKit && !Q.supportTouch) {
+    document.body.style.webkitTouchCallout = "none";
+    document.body.style.webkitUserSelect = "none";
+    document.body.style.webkitTextSizeAdjust = "none";
+    document.body.style.webkitTapHighlightColor = "rgba(0,0,0,0)";
+  }
 
-    var context = null;
-    if(this.params.mode == 1)
-    {
-        var canvas = Q.createDOM("canvas", {id:"canvas", width:this.width, height:this.height, style:{position:"absolute"}});
-        this.container.appendChild(canvas);
-        this.context = new Q.CanvasContext({canvas:canvas});
-    }else
-    {
-        this.context = new Q.DOMContext({canvas:this.container});
-    }
+  var context = null;
+  if(this.params.mode == 1) {
+    var canvas = Q.createDOM("canvas", {id:"canvas", width:this.width, height:this.height, style:{position:"absolute"}});
+    this.container.appendChild(canvas);
+    this.context = new Q.CanvasContext({canvas:canvas});
+  } else {
+    this.context = new Q.DOMContext({canvas:this.container});
+  }
 
-    this.stage = new Q.Stage({width:this.width, height:this.height, context:this.context, update:Q.delegate(this.update, this)});
+  this.stage = new Q.Stage({width:this.width, height:this.height, context:this.context, update:Q.delegate(this.update, this)});
 
-    var em = this.evtManager = new Q.EventManager();
-    em.registerStage(this.stage, this.events, true, true);    
+  var em = this.evtManager = new Q.EventManager();
+  em.registerStage(this.stage, this.events, true, true);
 
-    this.initUI();
-    this.initPlayer();
+  this.initUI();
+  this.initPlayer();
 
-    this.fishManager = new ns.FishManager(this.fishContainer);
-    this.fishManager.makeFish();
+  this.fishManager = new ns.FishManager(this.fishContainer);
+  this.fishManager.makeFish();
 
-    var timer = this.timer = new Q.Timer(1000 / this.fps);
-    timer.addListener(this.stage);
-    timer.addListener(Q.Tween);
-    timer.start();
+  this.levelManager = new ns.LevelManager();     // ✅ tạo LevelManager
+  this.levelManager.initUI();                    // ✅ gọi initUI sau khi game.stage sẵn sàng
 
-    this.showFPS();
+  var timer = this.timer = new Q.Timer(1000 / this.fps);
+  timer.addListener(this.stage);
+  timer.addListener(Q.Tween);
+  timer.start();
+
+  this.showFPS();
 };
 
-game.initUI = function()
-{
+game.initUI = function() {
     this.bg = new Q.Bitmap({id:"bg", image:ns.R.mainbg, transformEnabled:false});
     this.bg.width = game.width;
     this.bg.height = game.height;
 
     this.fishContainer = new Q.DisplayObjectContainer({id:"fishContainer", width:this.width, height:this.height, eventChildren:false, transformEnabled:false});
-    this.fishContainer.onEvent = function(e)
-    {
-        if(e.type == game.events[0] && game.fireCount >= game.fireInterval)
-        {
+    this.fishContainer.onEvent = function(e) {
+        if(e.type == game.events[0] && game.fireCount >= game.fireInterval) {
             game.fireCount = 0;
             game.player.fire({x:e.eventX, y:e.eventY});
         }
@@ -200,37 +186,31 @@ game.initUI = function()
     this.bottom.y = this.height - this.bottom.height + 2;
     this.bottom.transformEnabled = false;
 
-    this.stage.addChild(this.bg, this.fishContainer, this.bottom);    
+    this.stage.addChild(this.bg, this.fishContainer, this.bottom);
 };
 
-game.initPlayer = function()
-{
+game.initPlayer = function() {
     var coin = Number(this.params.coin) || 10000;
     this.player = new ns.Player({id:"quark", coin:coin});
 };
 
-game.update = function(timeInfo)
-{
+game.update = function(timeInfo) {
     this.frames++;
     this.fireCount++;
     this.fishManager.update();
 };
 
-game.showFPS = function()
-{
+game.showFPS = function() {
     var me = this, fpsContainer = Quark.getDOM("fps");
-    if(fpsContainer)
-    {
-        setInterval(function()
-        {
+    if(fpsContainer) {
+        setInterval(function() {
             fpsContainer.innerHTML = "FPS:" + me.frames;
             me.frames = 0;
         }, 1000);
     }
 };
 
-game.hideNavBar = function()
-{
+game.hideNavBar = function() {
     window.scrollTo(0, 1);
 };
 

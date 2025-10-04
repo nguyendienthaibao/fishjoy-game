@@ -1,65 +1,224 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
-<title>Câu cá</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <title>Câu cá</title>
 
-<link rel="apple-touch-icon" href="images/icon.png"/>
-<link rel="apple-touch-startup-image" href="images/icon.png" />
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
-<style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+
+  <link rel="apple-touch-icon" href="images/icon.png"/>
+  <link rel="apple-touch-startup-image" href="images/icon.png" />
+
+  <style>
   html, body {
     margin: 0;
     padding: 0;
     height: 100%;
-    background-color: #000;
     overflow: hidden;
-  }
-
-  #container {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100vw;
-    height: 100vh;
-  }
-
-  canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  #fps {
-    position: absolute;
-    top: 0;
-    left: 0;
+    font-family: Arial, sans-serif;
     color: #fff;
-    font-size: 14px;
-    z-index: 9999;
-  }
-</style>
 
-<!-- Load script -->
-<script type="text/javascript" src="js/quark.base-1.0.0.alpha.min.js"></script>
-<script type="text/javascript" src="src/R.js"></script>
-<script type="text/javascript" src="src/Utils.js"></script>
-<script type="text/javascript" src="src/fishjoy.js"></script>
-<script type="text/javascript" src="src/FishManager.js"></script>
-<script type="text/javascript" src="src/FishGroup.js"></script>
-<script type="text/javascript" src="src/views/Fish.js"></script>
-<script type="text/javascript" src="src/views/Cannon.js"></script>
-<script type="text/javascript" src="src/views/Bullet.js"></script>
-<script type="text/javascript" src="src/views/Num.js"></script>
-<script type="text/javascript" src="src/views/Player.js"></script>
+    background-image: url('images/startbg.jpg'); /* sử dụng ảnh bạn mới tải lên */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    }
+
+    #container {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #fps {
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: #fff;
+      font-size: 14px;
+      z-index: 9999;
+    }
+
+#loginForm, #levelMenu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8); /* Nửa trong suốt */
+  padding: 30px 40px;
+  border-radius: 15px;
+  display: none;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  max-width: 90vw;
+  width: 400px;
+}
+
+#loginForm h3, #levelMenu h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 12px;
+  font-size: 16px;
+  width: 100%;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  background: #06f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #005ce6;
+}
+
+.level-btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 24px;
+  background: #28a745;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  transition: background 0.3s ease;
+}
+
+.level-btn:hover {
+  background: #218838;
+}
+
+  </style>
+
+  <!-- Scripts trò chơi -->
+  <script src="js/quark.base-1.0.0.alpha.min.js"></script>
+  <script src="src/R.js"></script>
+  <script src="src/Utils.js"></script>
+  <script src="src/fishjoy.js"></script>
+  <script src="src/FishManager.js"></script>
+  <script src="src/FishGroup.js"></script>
+  <script src="src/views/Fish.js"></script>
+  <script src="src/views/Cannon.js"></script>
+  <script src="src/views/Bullet.js"></script>
+  <script src="src/views/Num.js"></script>
+  <script src="src/views/Player.js"></script>
+  <script src="src/views/level-manager.js"></script>
 </head>
 
 <body>
+  <h1 style="text-align: center;">Fish Game</h1>
+
+  <!-- Giao diện nhập tên -->
+  <div id="loginForm">
+    <h3>Nhập Nickname để chơi</h3>
+    <input type="text" id="nicknameInput" placeholder="Tên của bạn" />
+    <button onclick="submitNickname()">Bắt đầu</button>
+  </div>
+
+  <!-- Giao diện chọn level -->
+  <div id="levelMenu">
+    <h3>Chọn Level để chơi</h3>
+    <div id="helloMsg"></div>
+    <button class="level-btn" onclick="startFishGame(1)">Level 1</button>
+    <button class="level-btn" onclick="startFishGame(2)">Level 2</button>
+    <button class="level-btn" onclick="startFishGame(3)">Level 3</button>
+    <button class="level-btn" onclick="startFishGame(4)">Level 4</button>
+    <button class="level-btn" onclick="startFishGame(5)">Level 5</button>
+  </div>
+
+  <!-- Game Canvas -->
   <div id="container"></div>
-  <div id="msg"></div>
-  <div id="fps"></div>
+  <div id="msg" style="position:absolute;top:20px;width:100%;text-align:center;color:white;font-weight:bold;font-size:24px;display:none;"></div>
+  <div id="fps" style="position:absolute;bottom:10px;left:10px;color:white;font-size:14px;"></div>
+
+  <script>
+    // Firebase cấu hình
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjXNQfaamjkIexqTQ9c1lSxRWC6cvBxQo",
+      authDomain: "fishjoygame.firebaseapp.com",
+      databaseURL: "https://fishjoygame-default-rtdb.firebaseio.com",
+      projectId: "fishjoygame",
+      storageBucket: "fishjoygame.appspot.com",
+      messagingSenderId: "542981500711",
+      appId: "1:542981500711:web:848cbb3df7d751b256c302"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    // Đăng nhập ẩn danh và hiển thị form nhập tên
+    firebase.auth().onAuthStateChanged((user) => {
+      if (!user) {
+        firebase.auth().signInAnonymously().catch((error) => {
+          alert("Lỗi đăng nhập: " + error.message);
+        });
+      } else {
+        document.getElementById("loginForm").style.display = "block";
+      }
+    });
+
+    function submitNickname() {
+      const nickname = document.getElementById("nicknameInput").value.trim();
+      if (!nickname) return alert("Vui lòng nhập nickname");
+
+      const user = firebase.auth().currentUser;
+      if (!user) return alert("Không thể lấy thông tin người dùng.");
+
+      const uid = user.uid;
+      localStorage.setItem("nickname", nickname);
+      localStorage.setItem("uid", uid);
+
+      firebase.database().ref("players/" + uid).set({
+        nickname: nickname,
+        score: 0
+      });
+
+      showLevelMenu(nickname);
+    }
+
+    function showLevelMenu(nickname) {
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("levelMenu").style.display = "block";
+      document.getElementById("helloMsg").innerText = "Xin chào, " + nickname + "!";
+    }
+
+    function startFishGame(level) {
+      document.getElementById("levelMenu").style.display = "none";
+      document.getElementById("container").style.display = "block";
+
+      if (typeof fishjoy !== 'undefined' && typeof fishjoy.init === 'function') {
+        fishjoy.init(level);
+      } else {
+        console.warn("Game chưa sẵn sàng hoặc thiếu fishjoy.init()");
+      }
+    }
+  </script>
 </body>
 </html>

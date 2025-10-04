@@ -6,7 +6,7 @@ var ns = Q.use("fish"), game = ns.game;
 var FishManager = ns.FishManager = function(container)
 {	
 	this.fishPool = [];
-	this.poolSize = game.params.num || 100;	
+	this.poolSize = game.params.num || 150; // Increased from 100 to 150
 	this.minNumFishScreen = this.poolSize >> 1;
 	this.maxNumFishScreen = this.poolSize;
 	this.enabled = true;
@@ -14,7 +14,7 @@ var FishManager = ns.FishManager = function(container)
 	this.container = container;
 	this.fishes = [];	
 	this.makeCounter = game.fps * 2;
-	
+
 	this.initPool();
 };
 
@@ -53,7 +53,7 @@ FishManager.prototype.update = function()
 			fish.hasShown = true;
 		}
 	}
-	
+
 	if(--this.makeCounter <= 0)
 	{
 		this.makeCounter = this.fishes.length < this.minNumFishScreen ? game.fps*2 : game.fps*3;
@@ -64,7 +64,7 @@ FishManager.prototype.update = function()
 FishManager.prototype.makeFish = function()
 {	
 	if(this.fishes.length >= this.poolSize) return;	
-	
+
 	//random fish type
 	var len = ns.R.fishTypes.length;
 	var chance = Math.random() * len >> 0;
@@ -73,7 +73,7 @@ FishManager.prototype.makeFish = function()
 	var num = Math.random() * type.mixin.maxNumGroup + 1 >> 0;	
 	if(num > this.fishPool.length) num = this.fishPool.length;
 	if(num <= 0) return;
-	
+
 	//initialize fish properties
 	var group = this.fishPool.splice(0, num), cy = game.height >> 1;
 	var typeWidth = type.frames[0].rect[2], typeHeight = type.frames[0].rect[3];
@@ -82,7 +82,7 @@ FishManager.prototype.makeFish = function()
 	var speed = Math.random()*(type.mixin.maxSpeed - type.mixin.minSpeed) + type.mixin.minSpeed;
 	var degree = (Math.random() * 20 - 10 >> 0);
 	if(sx > 0) degree += 180;
-	
+
 	//make fish alive
 	for(var i = 0; i < num; i++)
 	{

@@ -128,7 +128,7 @@ R.initResources = function()
 	{rect:[0,222,55,37]},
 	{rect:[0,259,55,37], jump:"capture"}
 	], polyArea:[{x:10, y:5}, {x:55, y:5}, {x:55, y:22}, {x:10, y:22}],
-	mixin:{coin:1, captureRate:0.55, maxNumGroup:8, minSpeed:0.5, maxSpeed:1.2, regX:35, regY:12, useFrames:true, interval:10}};
+	mixin:{coin:1, captureRate:0.55, maxNumGroup:5, minSpeed:0.5, maxSpeed:1.2, regX:35, regY:12, useFrames:true, interval:10}};
 	
 	var fish2 = {image:this.getImage("fish2"), 
 	frames:[
@@ -141,7 +141,7 @@ R.initResources = function()
 	{rect:[0,384,78,64]},
 	{rect:[0,448,78,64], jump:"capture"}
 	], polyArea:[{x:15, y:10}, {x:78, y:10}, {x:78, y:32}, {x:15, y:32}],
-	mixin:{coin:3, captureRate:0.50, maxNumGroup:6, minSpeed:0.5, maxSpeed:1.2, regX:58, regY:20, useFrames:true, interval:10}};
+	mixin:{coin:3, captureRate:0.50, maxNumGroup:5, minSpeed:0.5, maxSpeed:1.2, regX:58, regY:20, useFrames:true, interval:10}};
 	
 	var fish3 = {image:this.getImage("fish3"), 
 	frames:[
@@ -154,7 +154,7 @@ R.initResources = function()
 	{rect:[0,336,72,56]},
 	{rect:[0,392,72,56], jump:"capture"}
 	], polyArea:[{x:5, y:5}, {x:72, y:5}, {x:72, y:28}, {x:5, y:28}], 
-	mixin:{coin:5, captureRate:0.45, maxNumGroup:6, minSpeed:0.5, maxSpeed:1.2, regX:52, regY:18, useFrames:true, interval:10}};
+	mixin:{coin:5, captureRate:0.45, maxNumGroup:5, minSpeed:0.5, maxSpeed:1.2, regX:52, regY:18, useFrames:true, interval:10}};
 	
 	var fish4 = {image:this.getImage("fish4"), 
 	frames:[
@@ -167,7 +167,7 @@ R.initResources = function()
 	{rect:[0,354,77,59]},
 	{rect:[0,413,77,59], jump:"capture"}
 	], polyArea:[{x:10, y:5}, {x:77, y:5}, {x:77, y:28}, {x:10, y:28}],
-	mixin:{coin:8, captureRate:0.40, maxNumGroup:6, minSpeed:0.5, maxSpeed:1.2, regX:57, regY:18, useFrames:true, interval:10}};
+	mixin:{coin:8, captureRate:0.40, maxNumGroup:10, minSpeed:0.5, maxSpeed:1.2, regX:57, regY:18, useFrames:true, interval:10}};
 	
 	var fish5 = {image:this.getImage("fish5"), 
 	frames:[
@@ -180,7 +180,7 @@ R.initResources = function()
 	{rect:[0,732,107,122]},
 	{rect:[0,854,107,122], jump:"capture"}
 	], polyArea:[{x:20, y:30}, {x:100, y:30}, {x:100, y:70}, {x:20, y:70}],
-	mixin:{coin:10, captureRate:0.35, maxNumGroup:5, minSpeed:0.5, maxSpeed:1.2, regX:67, regY:50, useFrames:true, interval:10}};
+	mixin:{coin:10, captureRate:0.35, maxNumGroup:10, minSpeed:0.5, maxSpeed:1.2, regX:67, regY:50, useFrames:true, interval:10}};
 	
 	var fish6 = {image:this.getImage("fish6"), 
 	frames:[
@@ -197,7 +197,7 @@ R.initResources = function()
 	{rect:[0,790,105,79]},
 	{rect:[0,869,105,79], jump:"capture"}
 	], polyArea:[{x:45, y:0}, {x:105, y:0}, {x:105, y:55}, {x:45, y:55}],
-	mixin:{coin:20, captureRate:0.30, maxNumGroup:3, minSpeed:0.5, maxSpeed:1.2, regX:65, regY:25, useFrames:true, interval:10}};
+	mixin:{coin:20, captureRate:0.30, maxNumGroup:8, minSpeed:0.5, maxSpeed:1.2, regX:65, regY:25, useFrames:true, interval:10}};
 	
 	var fish7 = {image:this.getImage("fish7"), 
 	frames:[
@@ -212,7 +212,7 @@ R.initResources = function()
 	{rect:[0,1208,92,151]},
 	{rect:[0,1359,92,151], jump:"capture"}
 	], polyArea:[{x:15, y:5}, {x:85, y:5}, {x:85, y:80}, {x:15, y:80}], 
-	mixin:{coin:30, captureRate:0.25, maxNumGroup:5, minSpeed:0.5, maxSpeed:0.8, regX:40, regY:50, useFrames:true, interval:10}};
+	mixin:{coin:30, captureRate:0.25, maxNumGroup:8, minSpeed:0.5, maxSpeed:0.8, regX:40, regY:50, useFrames:true, interval:10}};
 	
 	var fish8 = {image:this.getImage("fish8"), 
 	frames:[
@@ -229,7 +229,7 @@ R.initResources = function()
 	{rect:[0,1260,174,126]},
 	{rect:[0,1386,174,126], jump:"capture"}
 	], polyArea:[{x:20, y:20}, {x:120, y:20}, {x:120, y:75}, {x:20, y:75}], 
-	mixin:{coin:40, captureRate:0.20, maxNumGroup:3, minSpeed:0.5, maxSpeed:0.8, regX:90, regY:50, useFrames:true, interval:10}};
+	mixin:{coin:40, captureRate:0.20, maxNumGroup:8, minSpeed:0.5, maxSpeed:0.8, regX:90, regY:50, useFrames:true, interval:10}};
 	
 	var fish9 = {image:this.getImage("fish9"), 
 	frames:[
@@ -246,7 +246,7 @@ R.initResources = function()
 	{rect:[0,1830,166,183]},
 	{rect:[0,2013,166,183], jump:"capture"}
 	], polyArea:[{x:60, y:10}, {x:160, y:10}, {x:160, y:140}, {x:60, y:140}], 
-	mixin:{coin:50, captureRate:0.15, maxNumGroup:2, minSpeed:0.5, maxSpeed:0.8, regX:120, regY:70, useFrames:true, interval:10}};
+	mixin:{coin:50, captureRate:0.15, maxNumGroup:8, minSpeed:0.5, maxSpeed:0.8, regX:120, regY:70, useFrames:true, interval:10}};
 	
 	var fish10 = {image:this.getImage("fish10"), 
 	frames:[
@@ -261,7 +261,7 @@ R.initResources = function()
 	{rect:[0,1496,178,187]},
 	{rect:[0,1683,178,187], jump:"capture"}
 	], polyArea:[{x:20, y:30}, {x:170, y:30}, {x:170, y:120}, {x:20, y:120}], 
-	mixin:{coin:60, captureRate:0.10, maxNumGroup:2, minSpeed:0.5, maxSpeed:0.8, regX:100, regY:80, useFrames:true, interval:10}};
+	mixin:{coin:60, captureRate:0.10, maxNumGroup:8, minSpeed:0.5, maxSpeed:0.8, regX:100, regY:80, useFrames:true, interval:10}};
 	
 	var shark1 = {image:this.getImage("shark1"), 
 	frames:[
@@ -278,7 +278,7 @@ R.initResources = function()
 	{rect:[0,2700,509,270]},
 	{rect:[0,2970,509,270], jump:"capture"}
 	], polyArea:[{x:20, y:50}, {x:500, y:50}, {x:500, y:220}, {x:20, y:210}], 
-	mixin:{coin:100, captureRate:0.05, maxNumGroup:1, minSpeed:0.5, maxSpeed:0.6, regX:350, regY:130, useFrames:true, interval:10}};
+	mixin:{coin:100, captureRate:0.05, maxNumGroup:5, minSpeed:0.5, maxSpeed:0.6, regX:350, regY:130, useFrames:true, interval:10}};
 	
 	var shark2 = {image:this.getImage("shark2"), 
 	frames:[
@@ -295,7 +295,7 @@ R.initResources = function()
 	{rect:[0,2730,516,273]},
 	{rect:[0,3003,516,273], jump:"capture"}
 	], polyArea:[{x:20, y:50}, {x:500, y:50}, {x:500, y:220}, {x:20, y:210}],
-	mixin:{coin:200, captureRate:0.02, maxNumGroup:1, minSpeed:0.5, maxSpeed:0.6, regX:350, regY:130, useFrames:true, interval:10}};
+	mixin:{coin:200, captureRate:0.02, maxNumGroup:5, minSpeed:0.5, maxSpeed:0.6, regX:350, regY:130, useFrames:true, interval:10}};
 	
 	var cannon1 = {image:this.getImage("cannon1"),
 	frames:[
